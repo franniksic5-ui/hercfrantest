@@ -615,3 +615,19 @@ export function restoreProgress(input: unknown): Progress {
     difficulty: difficulty === "Srednje" || difficulty === "Teško" ? difficulty : "Lagano",
   };
 }
+export interface JourneyState {
+  done: number;
+  visited: string[];
+  current: string;
+  total: number;
+}
+export function journeyState(progress: Progress): JourneyState {
+  const total = levelSlugs.length;
+  const done = Math.max(0, Math.min(total, Math.floor(progress.unlocked)));
+  return {
+    done,
+    visited: levelSlugs.slice(0, done),
+    current: levelSlugs[done] ?? levelSlugs[total - 1] ?? "zagreb",
+    total,
+  };
+}

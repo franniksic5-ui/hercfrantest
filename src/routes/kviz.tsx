@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, Lock, MapPin, RotateCcw, Star, Trophy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MapView } from "@/components/map-view";
@@ -12,6 +12,7 @@ import {
   canUnlock,
   pointsFor,
   timeFor,
+  journeyState,
   type Progress,
   type Difficulty,
 } from "@/data/quiz";
@@ -33,7 +34,7 @@ function Quiz() {
   const [answer, setAnswer] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
   const [done, setDone] = useState(false);
-  const [showMap, setShowMap] = useState(false);
+  const [showMap, setShowMap] = useState(true);
   const [savingError, setSavingError] = useState("");
   const [seconds, setSeconds] = useState<number | null>(null);
   useEffect(() => {
@@ -71,6 +72,11 @@ function Quiz() {
   }, [p, loaded]);
   const current = levels[level];
   const question = current?.questions[index];
+  const journey = useMemo(() => journeyState(p), [p]);
+  const mapProgress = useMemo(
+    () => ({ visited: journey.visited, current: journey.current, order: levelSlugs }),
+    [journey],
+  );
   if (!current || !question) return null;
   const total = Object.values(p.scores).reduce((a, b) => a + b, 0);
   const choose = (n: number) => {
@@ -128,7 +134,7 @@ function Quiz() {
         </div>
         <Button variant="outline" onClick={() => setShowMap((v) => !v)}>
           <MapPin />
-          {showMap ? "Sakrij kartu" : "Karta putovanja"}
+          {showMap ? "Sakrij kartu" : "Karta napretka"}
         </Button>
         <Button
           variant="ghost"
@@ -150,9 +156,34 @@ function Quiz() {
       )}
       {showMap && (
         <div className="mb-8">
+          <div className="journey-status">
+            <p className="eyebrow">
+              <MapPin size={14} /> DOKLE STE STIGLI
+            </p>
+            <p className="journey-status-line">
+              <strong>{getDestination(journey.current)?.name ?? journey.current}</strong>
+              <span className="text-muted-foreground">
+                {" "}
+                · {journey.done} od {journey.total} destinacija riješeno
+              </span>
+            </p>
+            <div
+              className="journey-bar"
+              role="img"
+              aria-label={`Riješeno ${journey.done} od ${journey.total} destinacija`}
+            >
+              <div
+                className="journey-bar-fill"
+                style={{ width: `${(journey.done / journey.total) * 100}%` }}
+              />
+            </div>
+          </div>
           <MapView
             journey={levelSlugs}
-            {...(getDestination(current.slug) ? { selected: getDestination(current.slug) } : {})}
+            progress={mapProgress}
+            {...(getDestination(journey.current)
+              ? { selected: getDestination(journey.current) }
+              : {})}
           />
         </div>
       )}

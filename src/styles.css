@@ -435,6 +435,7 @@
   background: var(--secondary);
 }
 .map-marker {
+  position: relative;
   width: 17px;
   height: 17px;
   border: 3px solid var(--background);
@@ -465,6 +466,65 @@
 .map-popup a {
   color: var(--primary);
   font-weight: 600;
+}
+.map-popup-status {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 6px;
+}
+.map-marker--visited {
+  background: var(--gold);
+}
+.map-marker--current {
+  background: var(--primary);
+  box-shadow:
+    0 0 0 4px var(--background),
+    0 0 0 7px var(--primary);
+}
+.map-marker--locked {
+  background: var(--muted-foreground);
+  opacity: 0.45;
+}
+.map-marker-tag {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.journey-status {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  background: var(--card);
+}
+.journey-status-line {
+  font-size: 15px;
+  margin: 8px 0 12px;
+}
+.journey-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--secondary);
+  overflow: hidden;
+}
+.journey-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: width 0.4s ease;
 }
 .footer {
   background: var(--foreground);

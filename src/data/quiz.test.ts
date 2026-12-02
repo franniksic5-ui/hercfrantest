@@ -7,6 +7,7 @@ import {
   pointsFor,
   timeFor,
   restoreProgress,
+  journeyState,
 } from "./quiz";
 import { destinations, matchesDestination } from "./destinations";
 describe("Pravila putovanja Hrvatskom", () => {
@@ -49,6 +50,17 @@ describe("Pravila putovanja Hrvatskom", () => {
     const saved = completeLevel(emptyProgress, 0, 3);
     expect(restoreProgress(JSON.parse(JSON.stringify(saved)))).toEqual(saved);
     expect(completeLevel(saved, 0, 3).scores["0"]).toBe(300);
+  });
+  it("karta napretka pokazuje dokle je igrač stigao", () => {
+    const start = journeyState(emptyProgress);
+    expect(start.done).toBe(0);
+    expect(start.visited).toEqual([]);
+    expect(start.current).toBe("zagreb");
+    const after = journeyState(completeLevel(emptyProgress, 0, 3));
+    expect(after.done).toBe(1);
+    expect(after.visited).toEqual(["zagreb"]);
+    expect(after.current).toBe("karlovac");
+    expect(after.total).toBe(20);
   });
 });
 describe("Destinacije", () => {

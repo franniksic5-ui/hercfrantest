@@ -4,13 +4,34 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { destinations, type Destination } from "@/data/destinations";
 import { Button } from "@/components/ui/button";
 import { Mountain, RefreshCw } from "lucide-react";
+export interface JourneyProgress {
+  visited: string[];
+  current: string;
+  order: string[];
+}
 interface Props {
   type?: string;
   selected?: Destination;
   onSelect?: (d: Destination) => void;
   journey?: string[];
+  progress?: JourneyProgress;
 }
-export default function CroatiaMap({ type = "", selected, onSelect, journey }: Props) {
+const cssVar = (name: string, fallback: string) => {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+};
+const toCssColor = (color: string): string => {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return "rgb(13, 148, 136)";
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, 1, 1);
+  const px = ctx.getImageData(0, 0, 1, 1).data;
+  if ((px[3] ?? 0) === 0) return "rgb(13, 148, 136)";
+  return `rgb(${px[0] ?? 0}, ${px[1] ?? 0}, ${px[2] ?? 0})`;
+};
+export default function CroatiaMap({ type = "", selected, onSelect, journey, progress }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [error, setError] = useState("");
@@ -59,13 +80,32 @@ export default function CroatiaMap({ type = "", selected, onSelect, journey }: P
     const shown = destinations.filter(
       (d) => (!type || d.type === type) && (!journey || journey.includes(d.slug)),
     );
+    const stateOf = (slug: string) =>
+      !progress
+        ? ""
+        : progress.visited.includes(slug)
+          ? "visited"
+          : slug === progress.current
+            ? "current"
+            : "locked";
     const markers = shown.map((d) => {
+      const state = stateOf(d.slug);
       const el = document.createElement("button");
-      el.className = "map-marker";
+      el.className = state ? `map-marker map-marker--${state}` : "map-marker";
       el.type = "button";
       el.setAttribute("aria-label", d.name);
       const wrap = document.createElement("div");
       wrap.className = "map-popup";
+      const status = document.createElement("p");
+      status.className = "map-popup-status";
+      status.textContent =
+        state === "visited"
+          ? "Riješeno"
+          : state === "current"
+            ? "Tu si"
+            : state === "locked"
+              ? "Zaključano"
+              : "";
       const img = document.createElement("img");
       img.src = d.image;
       img.alt = d.imageCaption;
@@ -80,12 +120,19 @@ export default function CroatiaMap({ type = "", selected, onSelect, journey }: P
       const link = document.createElement("a");
       link.href = "/destinacije/" + d.slug;
       link.textContent = "Saznaj više →";
+      if (status.textContent) wrap.append(status);
       wrap.append(img, h, region, desc, sights, link);
       const popup = new maplibregl.Popup({
         offset: 18,
         maxWidth: "300px",
         anchor: "top",
       }).setDOMContent(wrap);
+      if (state === "current") {
+        const tag = document.createElement("span");
+        tag.className = "map-marker-tag";
+        tag.textContent = "Tu si";
+        el.append(tag);
+      }
       const marker = new maplibregl.Marker({ element: el })
         .setLngLat([d.lng, d.lat])
         .setPopup(popup)
@@ -97,7 +144,37 @@ export default function CroatiaMap({ type = "", selected, onSelect, journey }: P
       return marker;
     });
     return () => markers.forEach((m) => m.remove());
-  }, [type, journey, ready]);
+  }, [type, journey, progress, ready]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !progress || !ready) return;
+    const pts = progress.order
+      .filter((slug) => slug === progress.current || progress.visited.includes(slug))
+      .map((slug) => destinations.find((d) => d.slug === slug))
+      .filter((d): d is Destination => Boolean(d))
+      .map((d) => [d.lng, d.lat] as [number, number]);
+    const line = {
+      type: "Feature" as const,
+      properties: {} as Record<string, unknown>,
+      geometry: { type: "LineString" as const, coordinates: pts },
+    };
+    const source = map.getSource("journey-route") as maplibregl.GeoJSONSource | undefined;
+    if (source) source.setData(line);
+    else {
+      map.addSource("journey-route", { type: "geojson", data: line });
+      map.addLayer({
+        id: "journey-route",
+        type: "line",
+        source: "journey-route",
+        paint: {
+          "line-color": toCssColor(cssVar("--primary", "#0d9488")),
+          "line-width": 4,
+          "line-opacity": 0.9,
+          "line-dasharray": [2, 1.5],
+        },
+      });
+    }
+  }, [progress, ready]);
   useEffect(() => {
     if (selected && ready)
       mapRef.current?.flyTo({ center: [selected.lng, selected.lat], zoom: 9, pitch: 55 });
