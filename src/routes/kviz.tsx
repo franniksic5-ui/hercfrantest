@@ -22,7 +22,7 @@ export const Route = createFileRoute("/kviz")({
   head: () =>
     seo(
       "Putovanje Hrvatskom — Challenge",
-      "Krenite iz Zagreba na putovanje kroz 20 destinacija. Odgovarajte na pitanja i skupljajte bodove.",
+      "Krenite iz Vukovara prema Dubrovniku kroz 20 destinacija. Odgovarajte na pitanja i skupljajte bodove.",
     ),
   component: Quiz,
 });
@@ -104,7 +104,7 @@ function Quiz() {
       <div className="section-heading">
         <div>
           <h1 className="page-title">Putovanje Hrvatskom.</h1>
-          <p className="section-intro">Vaša avantura počinje u Zagrebu.</p>
+          <p className="section-intro">Vaša avantura vodi od Vukovara do Dubrovnika.</p>
         </div>
         <div className="flex gap-5 text-sm items-center">
           <Trophy className="text-gold" />

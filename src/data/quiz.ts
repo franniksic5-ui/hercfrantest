@@ -5,7 +5,7 @@ export interface Question {
   correct: number;
   explanation: string;
 }
-export const levelSlugs = [
+const questionSlugs = [
   "zagreb",
   "karlovac",
   "plitvice",
@@ -26,6 +26,28 @@ export const levelSlugs = [
   "vukovar",
   "krka",
   "kornati",
+];
+export const levelSlugs = [
+  "vukovar",
+  "osijek",
+  "varazdin",
+  "zagreb",
+  "karlovac",
+  "plitvice",
+  "rijeka",
+  "opatija",
+  "pula",
+  "rovinj",
+  "porec",
+  "zadar",
+  "kornati",
+  "sibenik",
+  "krka",
+  "trogir",
+  "split",
+  "hvar",
+  "makarska",
+  "dubrovnik",
 ];
 // First answer is authored as the correct fact; display ordering rotates per question.
 const raw: [string, string, string, string, string, string][][] = [
@@ -553,7 +575,7 @@ const raw: [string, string, string, string, string, string][][] = [
 export const levels = levelSlugs.map((slug, i) => ({
   slug,
   name: getDestination(slug)?.name ?? slug,
-  questions: (raw[i] ?? []).map((q, j) => {
+  questions: (raw[questionSlugs.indexOf(slug)] ?? []).map((q, j) => {
     const answers = q.slice(1, 5);
     const shift = (i + j) % 4;
     const ordered = [...answers.slice(shift), ...answers.slice(0, shift)];
@@ -568,13 +590,21 @@ export const timeFor = (difficulty: Difficulty): number | null =>
 export const starsFor = (correct: number) =>
   correct === 3 ? 3 : correct === 2 ? 2 : correct === 1 ? 1 : 0;
 export const canUnlock = (correct: number) => correct >= 2;
+const ROUTE_VERSION = 2;
 export interface Progress {
+  routeVersion: number;
   unlocked: number;
   scores: Record<string, number>;
   stars: Record<string, number>;
   difficulty: Difficulty;
 }
-export const emptyProgress: Progress = { unlocked: 0, scores: {}, stars: {}, difficulty: "Lagano" };
+export const emptyProgress: Progress = {
+  routeVersion: ROUTE_VERSION,
+  unlocked: 0,
+  scores: {},
+  stars: {},
+  difficulty: "Lagano",
+};
 export function completeLevel(progress: Progress, index: number, correct: number): Progress {
   if (!canUnlock(correct)) return progress;
   const key = String(index);
@@ -607,11 +637,24 @@ export function restoreProgress(input: unknown): Progress {
       }
     return out;
   };
+  const scores = records(p["scores"]);
+  const stars = records(p["stars"]);
+  const moveToNewRoute = (record: Record<string, number>) => {
+    if (p["routeVersion"] === ROUTE_VERSION) return record;
+    const moved: Record<string, number> = {};
+    for (const [oldIndex, value] of Object.entries(record)) {
+      const oldSlug = questionSlugs[Number(oldIndex)];
+      const newIndex = oldSlug ? levelSlugs.indexOf(oldSlug) : -1;
+      if (newIndex >= 0) moved[String(newIndex)] = value;
+    }
+    return moved;
+  };
   return {
+    routeVersion: ROUTE_VERSION,
     unlocked:
       typeof p["unlocked"] === "number" ? Math.max(0, Math.min(20, Math.floor(p["unlocked"]))) : 0,
-    scores: records(p["scores"]),
-    stars: records(p["stars"]),
+    scores: moveToNewRoute(scores),
+    stars: moveToNewRoute(stars),
     difficulty: difficulty === "Srednje" || difficulty === "Teško" ? difficulty : "Lagano",
   };
 }
@@ -627,7 +670,7 @@ export function journeyState(progress: Progress): JourneyState {
   return {
     done,
     visited: levelSlugs.slice(0, done),
-    current: levelSlugs[done] ?? levelSlugs[total - 1] ?? "zagreb",
+    current: levelSlugs[done] ?? levelSlugs[total - 1] ?? "vukovar",
     total,
   };
 }

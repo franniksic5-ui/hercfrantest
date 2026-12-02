@@ -11,9 +11,12 @@ import {
 } from "./quiz";
 import { destinations, matchesDestination } from "./destinations";
 describe("Pravila putovanja Hrvatskom", () => {
-  it("ima 20 razina i započinje u Zagrebu", () => {
+  it("ima 20 razina od Vukovara do Dubrovnika", () => {
     expect(levels).toHaveLength(20);
-    expect(levels[0]?.slug).toBe("zagreb");
+    expect(levels[0]?.slug).toBe("vukovar");
+    expect(levels[0]?.questions[0]?.question).toContain("Vukovar");
+    expect(levels[19]?.slug).toBe("dubrovnik");
+    expect(levels[19]?.questions[0]?.question).toContain("Dubrovnika");
   });
   it("svaka lokacija ima 3 do 5 pitanja s četiri odgovora i jednim točnim", () => {
     for (const l of levels) {
@@ -51,15 +54,27 @@ describe("Pravila putovanja Hrvatskom", () => {
     expect(restoreProgress(JSON.parse(JSON.stringify(saved)))).toEqual(saved);
     expect(completeLevel(saved, 0, 3).scores["0"]).toBe(300);
   });
+  it("postojeće bodove prenosi na iste destinacije u novom smjeru", () => {
+    const restored = restoreProgress({
+      unlocked: 1,
+      scores: { "0": 300 },
+      stars: { "0": 3 },
+      difficulty: "Lagano",
+    });
+    expect(restored.scores["3"]).toBe(300);
+    expect(restored.stars["3"]).toBe(3);
+    expect(restored.scores["0"]).toBeUndefined();
+    expect(journeyState(restored).current).toBe("osijek");
+  });
   it("karta napretka pokazuje dokle je igrač stigao", () => {
     const start = journeyState(emptyProgress);
     expect(start.done).toBe(0);
     expect(start.visited).toEqual([]);
-    expect(start.current).toBe("zagreb");
+    expect(start.current).toBe("vukovar");
     const after = journeyState(completeLevel(emptyProgress, 0, 3));
     expect(after.done).toBe(1);
-    expect(after.visited).toEqual(["zagreb"]);
-    expect(after.current).toBe("karlovac");
+    expect(after.visited).toEqual(["vukovar"]);
+    expect(after.current).toBe("osijek");
     expect(after.total).toBe(20);
   });
 });
