@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, Lock, MapPin, RotateCcw, Star, Trophy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MapView } from "@/components/map-view";
+import { CroatiaStaticMap } from "@/components/croatia-static-map";
 import {
   levels,
   levelSlugs,
@@ -34,7 +34,6 @@ function Quiz() {
   const [answer, setAnswer] = useState<number | null>(null);
   const [correct, setCorrect] = useState(0);
   const [done, setDone] = useState(false);
-  const [showMap, setShowMap] = useState(true);
   const [savingError, setSavingError] = useState("");
   const [seconds, setSeconds] = useState<number | null>(null);
   useEffect(() => {
@@ -73,10 +72,7 @@ function Quiz() {
   const current = levels[level];
   const question = current?.questions[index];
   const journey = useMemo(() => journeyState(p), [p]);
-  const mapProgress = useMemo(
-    () => ({ visited: journey.visited, current: journey.current, order: levelSlugs }),
-    [journey],
-  );
+  const here = getDestination(journey.current);
   if (!current || !question) return null;
   const total = Object.values(p.scores).reduce((a, b) => a + b, 0);
   const choose = (n: number) => {
@@ -132,10 +128,6 @@ function Quiz() {
             </Button>
           ))}
         </div>
-        <Button variant="outline" onClick={() => setShowMap((v) => !v)}>
-          <MapPin />
-          {showMap ? "Sakrij kartu" : "Karta napretka"}
-        </Button>
         <Button
           variant="ghost"
           onClick={() => {
@@ -154,39 +146,59 @@ function Quiz() {
           {savingError}
         </p>
       )}
-      {showMap && (
-        <div className="mb-8">
-          <div className="journey-status">
-            <p className="eyebrow">
-              <MapPin size={14} /> DOKLE STE STIGLI
-            </p>
-            <p className="journey-status-line">
-              <strong>{getDestination(journey.current)?.name ?? journey.current}</strong>
-              <span className="text-muted-foreground">
-                {" "}
-                · {journey.done} od {journey.total} destinacija riješeno
-              </span>
-            </p>
-            <div
-              className="journey-bar"
-              role="img"
-              aria-label={`Riješeno ${journey.done} od ${journey.total} destinacija`}
-            >
-              <div
-                className="journey-bar-fill"
-                style={{ width: `${(journey.done / journey.total) * 100}%` }}
+      <div className="mb-8">
+        <div className="journey-status">
+          <div className="journey-status-head">
+            {here && (
+              <img
+                src={here.image}
+                alt={here.imageCaption}
+                className="journey-photo"
+                width={160}
+                height={110}
               />
+            )}
+            <div className="journey-status-text">
+              <p className="eyebrow">
+                <MapPin size={14} /> DOKLE STE STIGLI
+              </p>
+              <p className="journey-status-line">
+                <strong>{here?.name ?? journey.current}</strong>
+                <span className="text-muted-foreground">
+                  {" "}
+                  · {journey.done} od {journey.total} destinacija riješeno
+                </span>
+              </p>
+              <div
+                className="journey-bar"
+                role="img"
+                aria-label={`Riješeno ${journey.done} od ${journey.total} destinacija`}
+              >
+                <div
+                  className="journey-bar-fill"
+                  style={{ width: `${(journey.done / journey.total) * 100}%` }}
+                />
+              </div>
             </div>
           </div>
-          <MapView
-            journey={levelSlugs}
-            progress={mapProgress}
-            {...(getDestination(journey.current)
-              ? { selected: getDestination(journey.current) }
-              : {})}
-          />
         </div>
-      )}
+        <CroatiaStaticMap
+          visited={journey.visited}
+          current={journey.current}
+          order={levelSlugs}
+        />
+        <div className="static-map-legend">
+          <span>
+            <i className="static-map-legend__dot--visited" /> Riješeno
+          </span>
+          <span>
+            <i className="static-map-legend__dot--current" /> Tu si
+          </span>
+          <span>
+            <i className="static-map-legend__dot--locked" /> Zaključano
+          </span>
+        </div>
+      </div>
       <div className="quiz-layout">
         <aside>
           <p className="text-xs font-semibold mb-4">VAŠE PUTOVANJE</p>

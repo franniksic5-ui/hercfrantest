@@ -467,42 +467,6 @@
   color: var(--primary);
   font-weight: 600;
 }
-.map-popup-status {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin: 0 0 6px;
-}
-.map-marker--visited {
-  background: var(--gold);
-}
-.map-marker--current {
-  background: var(--primary);
-  box-shadow:
-    0 0 0 4px var(--background),
-    0 0 0 7px var(--primary);
-}
-.map-marker--locked {
-  background: var(--muted-foreground);
-  opacity: 0.45;
-}
-.map-marker-tag {
-  position: absolute;
-  top: 19px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--foreground);
-  color: var(--background);
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
 .journey-status {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -525,6 +489,116 @@
   border-radius: 999px;
   background: var(--gold);
   transition: width 0.4s ease;
+}
+.journey-status-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.journey-status-text {
+  flex: 1;
+  min-width: 0;
+}
+.journey-photo {
+  width: 160px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.static-map {
+  display: block;
+  width: 100%;
+  height: min(58vh, 560px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--secondary);
+}
+.static-map__land {
+  fill: var(--card);
+  stroke: var(--border);
+  stroke-width: 2.5;
+}
+.static-map__route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 5;
+  stroke-dasharray: 16 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+.static-map__dot--visited {
+  fill: var(--gold);
+  stroke: var(--background);
+  stroke-width: 3;
+}
+.static-map__dot--current {
+  fill: var(--primary);
+  stroke: var(--background);
+  stroke-width: 4;
+}
+.static-map__dot--locked {
+  fill: var(--muted-foreground);
+  opacity: 0.4;
+}
+.static-map__ring {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  opacity: 0.45;
+}
+.static-map__tag {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  font-weight: 700;
+  fill: var(--foreground);
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+  text-anchor: middle;
+}
+.static-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+.static-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.static-map-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.static-map-legend__dot--visited {
+  background: var(--gold);
+}
+.static-map-legend__dot--current {
+  background: var(--primary);
+}
+.static-map-legend__dot--locked {
+  background: var(--muted-foreground);
+  opacity: 0.5;
+}
+@media (max-width: 640px) {
+  .journey-status-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .journey-photo {
+    width: 100%;
+    height: 130px;
+  }
 }
 .footer {
   background: var(--foreground);
