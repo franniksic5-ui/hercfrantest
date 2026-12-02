@@ -4,12 +4,15 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import { Menu, X, Compass, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,11 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "FRAN&HERC — Otkrij Hrvatsku" },
+      {
+        name: "description",
+        content: "Hrvatske destinacije, prirodne ljepote i kulturna baština.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "FRAN&HERC — Otkrij Hrvatsku" },
+      {
+        property: "og:description",
+        content: "Hrvatske destinacije, prirodne ljepote i kulturna baština.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -94,6 +103,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -106,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="hr">
       <head>
         <HeadContent />
       </head>
@@ -124,7 +139,113 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <SiteHeader />
       <Outlet />
+      <SiteFooter />
     </QueryClientProvider>
+  );
+}
+
+const navigation = [
+  { to: "/", name: "Početna" },
+  { to: "/destinacije", name: "Destinacije" },
+  { to: "/karta", name: "Interaktivna karta" },
+  { to: "/kviz", name: "Igraj kviz" },
+  { to: "/galerija", name: "Galerija" },
+  { to: "/o-hrvatskoj", name: "O Hrvatskoj" },
+  { to: "/o-nama", name: "O nama" },
+  { to: "/kontakt", name: "Kontakt" },
+] as const;
+function SiteHeader() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 35);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  useEffect(() => setOpen(false), [pathname]);
+  return (
+    <header className={`site-header ${pathname === "/" && !scrolled && !open ? "over-hero" : ""}`}>
+      <div className="header-inner">
+        <Link to="/" className="brand">
+          FRAN<span>&</span>HERC
+        </Link>
+        <nav className="desktop-nav flex items-center gap-6" aria-label="Glavna navigacija">
+          {navigation.map((n) => (
+            <Link
+              to={n.to}
+              key={n.to}
+              className={`nav-link ${pathname === n.to || (n.to === "/destinacije" && pathname.startsWith("/destinacije")) ? "active" : ""}`}
+            >
+              {n.name}
+            </Link>
+          ))}
+        </nav>
+        <Button
+          className="mobile-toggle"
+          variant="ghost"
+          size="icon"
+          aria-label={open ? "Zatvori izbornik" : "Otvori izbornik"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X /> : <Menu />}
+        </Button>
+      </div>
+      {open && (
+        <nav className="mobile-menu" aria-label="Mobilna navigacija">
+          {navigation.map((n) => (
+            <Link to={n.to} key={n.to} className="nav-link" onClick={() => setOpen(false)}>
+              {n.name}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
+function SiteFooter() {
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        <div className="max-w-80">
+          <Link to="/" className="brand">
+            FRAN<span>&</span>HERC
+          </Link>
+          <p className="mt-4">
+            Otkrij Hrvatsku. Doživi njezinu ljepotu.
+            <br />
+            Vaša inspiracija za nezaboravna putovanja.
+          </p>
+        </div>
+        <div>
+          <h3 className="text-lg mb-3">Istražite Hrvatsku</h3>
+          <div className="grid gap-2">
+            {navigation.slice(1, 5).map((n) => (
+              <Link key={n.to} to={n.to}>
+                {n.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3 className="text-lg mb-3">Budimo u kontaktu</h3>
+          <a href="mailto:franniksic120@gmail.com">franniksic120@gmail.com</a>
+          <br />
+          <a href="mailto:ivano.herceg116@gmail.com">ivano.herceg116@gmail.com</a>
+          <Link to="/kontakt" className="flex gap-2 items-center mt-4">
+            Javite nam se <ArrowUpRight size={14} />
+          </Link>
+        </div>
+        <Compass size={36} className="text-gold" />
+      </div>
+      <div className="footer-bottom">
+        <span>© 2026 FRAN&HERC. Sva prava pridržana.</span>
+        <span>S ljubavlju prema Hrvatskoj.</span>
+      </div>
+    </footer>
   );
 }

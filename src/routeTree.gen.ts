@@ -10,33 +10,150 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DestinacijeRouteImport } from './routes/destinacije'
+import { Route as GalerijaRouteImport } from './routes/galerija'
+import { Route as KartaRouteImport } from './routes/karta'
+import { Route as KontaktRouteImport } from './routes/kontakt'
+import { Route as KvizRouteImport } from './routes/kviz'
+import { Route as OHrvatskojRouteImport } from './routes/o-hrvatskoj'
+import { Route as ONamaRouteImport } from './routes/o-nama'
+import { Route as DestinacijeIndexRouteImport } from './routes/destinacije.index'
+import { Route as DestinacijeSlugRouteImport } from './routes/destinacije.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DestinacijeRoute = DestinacijeRouteImport.update({
+  id: '/destinacije',
+  path: '/destinacije',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerijaRoute = GalerijaRouteImport.update({
+  id: '/galerija',
+  path: '/galerija',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KartaRoute = KartaRouteImport.update({
+  id: '/karta',
+  path: '/karta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontaktRoute = KontaktRouteImport.update({
+  id: '/kontakt',
+  path: '/kontakt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KvizRoute = KvizRouteImport.update({
+  id: '/kviz',
+  path: '/kviz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OHrvatskojRoute = OHrvatskojRouteImport.update({
+  id: '/o-hrvatskoj',
+  path: '/o-hrvatskoj',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ONamaRoute = ONamaRouteImport.update({
+  id: '/o-nama',
+  path: '/o-nama',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DestinacijeIndexRoute = DestinacijeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DestinacijeRoute,
+} as any)
+const DestinacijeSlugRoute = DestinacijeSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => DestinacijeRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/destinacije': typeof DestinacijeRouteWithChildren
+  '/galerija': typeof GalerijaRoute
+  '/karta': typeof KartaRoute
+  '/kontakt': typeof KontaktRoute
+  '/kviz': typeof KvizRoute
+  '/o-hrvatskoj': typeof OHrvatskojRoute
+  '/o-nama': typeof ONamaRoute
+  '/destinacije/$slug': typeof DestinacijeSlugRoute
+  '/destinacije/': typeof DestinacijeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/galerija': typeof GalerijaRoute
+  '/karta': typeof KartaRoute
+  '/kontakt': typeof KontaktRoute
+  '/kviz': typeof KvizRoute
+  '/o-hrvatskoj': typeof OHrvatskojRoute
+  '/o-nama': typeof ONamaRoute
+  '/destinacije/$slug': typeof DestinacijeSlugRoute
+  '/destinacije': typeof DestinacijeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/destinacije': typeof DestinacijeRouteWithChildren
+  '/galerija': typeof GalerijaRoute
+  '/karta': typeof KartaRoute
+  '/kontakt': typeof KontaktRoute
+  '/kviz': typeof KvizRoute
+  '/o-hrvatskoj': typeof OHrvatskojRoute
+  '/o-nama': typeof ONamaRoute
+  '/destinacije/$slug': typeof DestinacijeSlugRoute
+  '/destinacije/': typeof DestinacijeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/destinacije'
+    | '/galerija'
+    | '/karta'
+    | '/kontakt'
+    | '/kviz'
+    | '/o-hrvatskoj'
+    | '/o-nama'
+    | '/destinacije/$slug'
+    | '/destinacije/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/galerija'
+    | '/karta'
+    | '/kontakt'
+    | '/kviz'
+    | '/o-hrvatskoj'
+    | '/o-nama'
+    | '/destinacije/$slug'
+    | '/destinacije'
+  id:
+    | '__root__'
+    | '/'
+    | '/destinacije'
+    | '/galerija'
+    | '/karta'
+    | '/kontakt'
+    | '/kviz'
+    | '/o-hrvatskoj'
+    | '/o-nama'
+    | '/destinacije/$slug'
+    | '/destinacije/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DestinacijeRoute: typeof DestinacijeRouteWithChildren
+  GalerijaRoute: typeof GalerijaRoute
+  KartaRoute: typeof KartaRoute
+  KontaktRoute: typeof KontaktRoute
+  KvizRoute: typeof KvizRoute
+  OHrvatskojRoute: typeof OHrvatskojRoute
+  ONamaRoute: typeof ONamaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +165,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/destinacije': {
+      id: '/destinacije'
+      path: '/destinacije'
+      fullPath: '/destinacije'
+      preLoaderRoute: typeof DestinacijeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerija': {
+      id: '/galerija'
+      path: '/galerija'
+      fullPath: '/galerija'
+      preLoaderRoute: typeof GalerijaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/karta': {
+      id: '/karta'
+      path: '/karta'
+      fullPath: '/karta'
+      preLoaderRoute: typeof KartaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontakt': {
+      id: '/kontakt'
+      path: '/kontakt'
+      fullPath: '/kontakt'
+      preLoaderRoute: typeof KontaktRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kviz': {
+      id: '/kviz'
+      path: '/kviz'
+      fullPath: '/kviz'
+      preLoaderRoute: typeof KvizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/o-hrvatskoj': {
+      id: '/o-hrvatskoj'
+      path: '/o-hrvatskoj'
+      fullPath: '/o-hrvatskoj'
+      preLoaderRoute: typeof OHrvatskojRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/o-nama': {
+      id: '/o-nama'
+      path: '/o-nama'
+      fullPath: '/o-nama'
+      preLoaderRoute: typeof ONamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinacije/': {
+      id: '/destinacije/'
+      path: '/'
+      fullPath: '/destinacije/'
+      preLoaderRoute: typeof DestinacijeIndexRouteImport
+      parentRoute: typeof DestinacijeRoute
+    }
+    '/destinacije/$slug': {
+      id: '/destinacije/$slug'
+      path: '/$slug'
+      fullPath: '/destinacije/$slug'
+      preLoaderRoute: typeof DestinacijeSlugRouteImport
+      parentRoute: typeof DestinacijeRoute
+    }
   }
 }
 
+interface DestinacijeRouteChildren {
+  DestinacijeSlugRoute: typeof DestinacijeSlugRoute
+  DestinacijeIndexRoute: typeof DestinacijeIndexRoute
+}
+
+const DestinacijeRouteChildren: DestinacijeRouteChildren = {
+  DestinacijeSlugRoute: DestinacijeSlugRoute,
+  DestinacijeIndexRoute: DestinacijeIndexRoute,
+}
+
+const DestinacijeRouteWithChildren = DestinacijeRoute._addFileChildren(
+  DestinacijeRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DestinacijeRoute: DestinacijeRouteWithChildren,
+  GalerijaRoute: GalerijaRoute,
+  KartaRoute: KartaRoute,
+  KontaktRoute: KontaktRoute,
+  KvizRoute: KvizRoute,
+  OHrvatskojRoute: OHrvatskojRoute,
+  ONamaRoute: ONamaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

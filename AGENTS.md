@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep tourism records and quiz rules in browser-safe `src/data` modules; routes and map views share one factual source.
+- Load MapLibre lazily behind ClientOnly and set its Vite worker URL; browser-only map imports must not enter SSR.
+- Keep game progress in localStorage as requested; validate restored values and store best scores per level to avoid duplicate XP.
+- Contact sending remains blocked until the owner verifies the email domain; the current form explicitly opens mailto and never claims a message was sent.
