@@ -925,13 +925,24 @@ const rows: string[][] = [
 const locationPhotos: Record<string, string> = {
   vukovar: "vukovar",
   ilok: "ilok",
-  "kopacki-rit": "baranja",
+  "kopacki-rit": "kopacki-rit",
   "sjeverni-velebit": "sjeverni-velebit",
   biokovo: "biokovo",
   telascica: "telascica",
-  fuzine: "gorski-kotar",
-  delnice: "gorski-kotar",
-  karlovac: "central",
+  fuzine: "fuzine",
+  delnice: "delnice",
+  karlovac: "karlovac",
+  dakovo: "dakovo",
+  gospic: "gospic",
+  groznjan: "groznjan",
+  knin: "knin",
+  "lonjsko-polje": "lonjsko-polje",
+  motovun: "motovun",
+  osijek: "osijek",
+  rastoke: "rastoke",
+  sinj: "sinj",
+  "slavonski-brod": "slavonski-brod",
+  slunj: "slunj",
 };
 const imageNames: Record<string, string> = {
   split: "Split",
@@ -983,15 +994,9 @@ export const destinations: Destination[] = rows.map((r) => {
         ? "Grožđe — iločki vinogradi"
         : slug === "vukovar"
           ? "Memorijalno groblje u Vukovaru"
-          : slug === "kopacki-rit"
-            ? "Priroda Baranje"
-            : slug === image || locationPhotos[slug] === slug
-              ? name
-              : locationPhotos[slug] === "gorski-kotar"
-                ? "Risnjak — prizor iz Gorskoga kotara"
-                : locationPhotos[slug] === "central"
-                  ? "Središnja Hrvatska — regionalni prizor"
-                  : `${imageNames[image] ?? name} — prizor iz regije`,
+          : slug === image || locationPhotos[slug] === slug
+            ? name
+            : `${imageNames[image] ?? name} — prizor iz regije`,
     source: "https://www.visit-croatia.co.uk/croatia-destinations/",
   };
 });
