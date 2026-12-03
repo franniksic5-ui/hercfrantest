@@ -9,7 +9,7 @@ export const Route = createFileRoute("/karta")({
   head: () =>
     seo(
       "Interaktivna karta Hrvatske",
-      "Istražite Hrvatsku na interaktivnoj karti s 3D terenom, gradovima, otocima i parkovima.",
+      "Istražite Hrvatsku na interaktivnoj 2D karti s gradovima, otocima i parkovima.",
     ),
   component: MapPage,
 });
