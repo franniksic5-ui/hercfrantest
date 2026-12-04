@@ -904,6 +904,24 @@ const rows: string[][] = [
     "plitvice",
   ],
   [
+    "kutina",
+    "Kutina",
+    "Središnja Hrvatska",
+    "Gradovi",
+    "45.478",
+    "16.782",
+    "Kutina je središte Moslavine, smještena između obronaka Moslavačke gore i ravnice prema Lonjskom polju. Mirno gradsko središte spaja baroknu baštinu, vinograde na obroncima i blizinu poplavnih livada uz Savu.",
+    "Kutina se razvila kao trgovište podno Moslavačke gore. Barokna crkva Majke Božje Snježne i kurija u kojoj danas djeluje Muzej Moslavine svjedoče o razdoblju kada je grad postao središte okolnoga kraja.",
+    "Crkva Majke Božje Snježne|Muzej Moslavine|Moslavačka gora|Vinske ceste Moslavine",
+    "Moslavačka gora nudi šumske staze i vidikovce, a Park prirode Lonjsko polje počinje nedaleko od grada.",
+    "Moslavački vinogradari njeguju škrlet, autohtonu sortu po kojoj je kraj prepoznatljiv.",
+    "Moslavačka kotlovina, posavska riječna riba i vino škrlet.",
+    "Razgledajte barokno središte i Muzej Moslavine, zatim krenite prema vinogradima Moslavačke gore ili poludnevnom izletu u Lonjsko polje.",
+    "Škrlet je autohtona bijela sorta koja se uzgaja gotovo isključivo u Moslavini.",
+    "Proljeće i rana jesen.",
+    "lonjsko-polje",
+  ],
+  [
     "knin",
     "Knin",
     "Dalmacija",
@@ -945,6 +963,7 @@ const locationPhotos: Record<string, string> = {
   slunj: "slunj",
 };
 const imageNames: Record<string, string> = {
+  "lonjsko-polje": "Lonjsko polje",
   split: "Split",
   rovinj: "Rovinj",
   zagreb: "Zagreb",

@@ -28,3 +28,12 @@ describe("Destination photography", () => {
     expect(destination?.image).not.toBe("");
   });
 });
+
+describe("Kutina", () => {
+  it("is listed in Moslavina, central Croatia", () => {
+    const kutina = destinations.find((item) => item.slug === "kutina");
+    expect(kutina?.region).toBe("Središnja Hrvatska");
+    expect(kutina?.lat).toBeCloseTo(45.478, 2);
+    expect(kutina?.lng).toBeCloseTo(16.782, 2);
+  });
+});
