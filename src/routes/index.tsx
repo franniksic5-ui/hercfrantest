@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { DestinationCard } from "@/components/destination-card";
 import { destinations, featured, photo, regions, categories } from "@/data/destinations";
 import { seo } from "@/lib/seo";
+import dubrovnikVideo from "@/assets/dubrovnik_video.mp4.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
     seo(
@@ -161,6 +162,36 @@ function Home() {
           {featured.map((d) => (
             <DestinationCard key={d.slug} destination={d} />
           ))}
+        </div>
+      </section>
+      <section className="band">
+        <div className="section">
+          <div className="grid md:grid-cols-[minmax(0,1fr)_auto] gap-12 items-center">
+            <div className="min-w-0">
+              <p className="eyebrow">
+                <MapPin size={14} /> DUBROVNIK U POKRETU
+              </p>
+              <h2>Prošetajte starom jezgrom.</h2>
+              <p className="section-intro mb-6">
+                Kratka videopriča o Dubrovniku — crveni krovovi, kamene ulice i pogled na
+                otvoreno more.
+              </p>
+              <Button asChild>
+                <Link to="/destinacije/$slug" params={{ slug: "dubrovnik" }}>
+                  Otkrij Dubrovnik <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+            <video
+              className="w-full max-w-[340px] mx-auto aspect-[9/16] rounded-lg object-cover bg-foreground shadow-lg"
+              src={dubrovnikVideo.url}
+              poster={photo("dubrovnik")}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Video o Dubrovniku"
+            />
+          </div>
         </div>
       </section>
       <section className="band">
