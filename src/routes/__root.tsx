@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { Menu, X, Compass, ArrowUpRight } from "lucide-react";
+import { Menu, X, Compass, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -121,9 +121,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="hr">
+    <html lang="hr" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("franherc-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`,
+          }}
+        />
       </head>
       <body>
         {children}
@@ -184,6 +189,7 @@ function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <ThemeToggle />
         <Button
           className="mobile-toggle"
           variant="ghost"
@@ -205,6 +211,31 @@ function SiteHeader() {
         </nav>
       )}
     </header>
+  );
+}
+function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => setDark(document.documentElement.classList.contains("dark")), []);
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("franherc-theme", next ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
+  };
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      className="shrink-0 ml-auto md:ml-0"
+      aria-label={dark ? "Uključi svijetli način" : "Uključi tamni način"}
+      onClick={toggle}
+    >
+      {dark ? <Sun /> : <Moon />}
+    </Button>
   );
 }
 function SiteFooter() {
