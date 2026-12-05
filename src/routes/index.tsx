@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { DestinationCard } from "@/components/destination-card";
 import { destinations, featured, photo, regions, categories } from "@/data/destinations";
 import { seo } from "@/lib/seo";
-import dubrovnikVideo from "@/assets/dubrovnik_video.mp4.asset.json";
+import dubrovnikVideo from "@/assets/dubrovnik_video_silent.mp4.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
     seo(
@@ -187,6 +187,7 @@ function Home() {
               src={dubrovnikVideo.url}
               poster={photo("dubrovnik")}
               controls
+              muted
               playsInline
               preload="metadata"
               aria-label="Video o Dubrovniku"
