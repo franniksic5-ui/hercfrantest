@@ -117,6 +117,7 @@
 
 .dark {
   color-scheme: dark;
+  --gold: oklch(0.79 0.1 85);
   --background: oklch(0.2 0.04 249);
   --foreground: oklch(0.96 0.01 200);
   --card: oklch(0.25 0.045 249);
@@ -601,7 +602,7 @@
   }
 }
 .footer {
-  background: var(--foreground);
+  background: oklch(0.275 0.054 249);
   color: var(--hero-foreground);
   padding: 50px 5% 25px;
 }
