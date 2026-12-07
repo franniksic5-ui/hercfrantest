@@ -34,3 +34,5 @@ use the editor.
 - Load MapLibre lazily behind ClientOnly and set its Vite worker URL; browser-only map imports must not enter SSR.
 - Keep game progress in localStorage as requested; validate restored values and store best scores per level to avoid duplicate XP.
 - Contact sending remains blocked until the owner verifies the email domain; the current form explicitly opens mailto and never claims a message was sent.
+- GitHub Pages is a second, static target: `bun run build:github-pages` (env-gated in `vite.config.ts`) prerenders every URL listed in `scripts/github-pages-config.ts` and copies media into `github-pages/`; the Lovable build must stay unchanged when `GITHUB_PAGES` is unset.
+- Wrap root-absolute URLs (asset pointers, favicon) in `withBase` from `src/lib/site-base.ts`; a GitHub Pages project site lives under `/<repo>/`.

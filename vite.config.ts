@@ -8,11 +8,23 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { githubPagesBase, githubPagesPaths } from "./scripts/github-pages-config";
+
+// GITHUB_PAGES=true (set by `bun run build:github-pages`) turns the build into a fully static
+// site under an optional sub-path. The normal Lovable build is unchanged.
+const forGithubPages = process.env["GITHUB_PAGES"] === "true";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(forGithubPages
+      ? {
+          pages: githubPagesPaths().map((path) => ({ path })),
+          prerender: { enabled: true, autoStaticPathsDiscovery: false },
+        }
+      : {}),
   },
+  ...(forGithubPages ? { vite: { base: githubPagesBase() } } : {}),
 });

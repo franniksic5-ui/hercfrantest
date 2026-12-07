@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { DestinationCard } from "@/components/destination-card";
 import { destinations, featured, photo, regions, categories } from "@/data/destinations";
 import { seo } from "@/lib/seo";
+import { withBase } from "@/lib/site-base";
 import dubrovnikVideo from "@/assets/dubrovnik_video_silent.mp4.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -173,8 +174,8 @@ function Home() {
               </p>
               <h2>Prošetajte starom jezgrom.</h2>
               <p className="section-intro mb-6">
-                Kratka videopriča o Dubrovniku — crveni krovovi, kamene ulice i pogled na
-                otvoreno more.
+                Kratka videopriča o Dubrovniku — crveni krovovi, kamene ulice i pogled na otvoreno
+                more.
               </p>
               <Button asChild>
                 <Link to="/destinacije/$slug" params={{ slug: "dubrovnik" }}>
@@ -184,7 +185,7 @@ function Home() {
             </div>
             <video
               className="w-full max-w-[340px] mx-auto aspect-[9/16] rounded-lg object-cover bg-foreground shadow-lg"
-              src={dubrovnikVideo.url}
+              src={withBase(dubrovnikVideo.url)}
               poster={photo("dubrovnik")}
               controls
               muted

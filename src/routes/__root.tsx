@@ -14,6 +14,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X, Compass, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import appCss from "../styles.css?url";
+import { withBase } from "../lib/site-base";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -110,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: withBase("/favicon.ico"), type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -162,7 +163,8 @@ const navigation = [
   { to: "/kontakt", name: "Kontakt" },
 ] as const;
 function SiteHeader() {
-  const { pathname } = useLocation();
+  // The GitHub Pages build keeps a trailing slash on every URL; compare without it.
+  const pathname = useLocation().pathname.replace(/(.)\/+$/, "$1");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {

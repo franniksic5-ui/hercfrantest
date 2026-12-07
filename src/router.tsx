@@ -9,6 +9,9 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
+    // GitHub Pages serves each page as <path>/index.html, so that build keeps the trailing slash;
+    // Lovable hosting keeps the default slash-less URLs.
+    trailingSlash: import.meta.env["VITE_GITHUB_PAGES"] === "true" ? "always" : "never",
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,

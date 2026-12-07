@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/site-base";
 export const regions = [
   "Dalmacija",
   "Istra",
@@ -52,9 +53,11 @@ const cleanPhotos: Record<string, string> = {
   krk: "krk-clean",
 };
 export const photo = (key: string) =>
-  assets[`../assets/${cleanPhotos[key] ?? key}.jpg.asset.json`]?.url ??
-  assets["../assets/dubrovnik.jpg.asset.json"]?.url ??
-  "";
+  withBase(
+    assets[`../assets/${cleanPhotos[key] ?? key}.jpg.asset.json`]?.url ??
+      assets["../assets/dubrovnik.jpg.asset.json"]?.url ??
+      "",
+  );
 // Each record contains location-specific editorial facts. Images may show a named nearby regional destination.
 const rows: string[][] = [
   [
