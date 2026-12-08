@@ -81,6 +81,7 @@
   --radius: 0.5rem;
   --gold: oklch(0.79 0.1 85);
   --hero-foreground: oklch(1 0 0);
+  --map-popup-text: oklch(0.275 0.054 249);
   --background: oklch(1 0 0);
   --foreground: oklch(0.275 0.054 249);
   --card: oklch(1 0 0);
@@ -456,9 +457,10 @@
   box-shadow: 0 2px 8px oklch(0.2 0 0 / 0.3);
   cursor: pointer;
 }
-.map-popup {
+.map-popup,
+.maplibregl-popup-content {
   font-family: var(--font-sans);
-  color: var(--foreground);
+  color: var(--map-popup-text);
   max-width: 260px;
 }
 .map-popup img {
@@ -475,8 +477,13 @@
   font-size: 12px;
   margin: 8px 0;
 }
+.map-popup h3,
+.map-popup p {
+  color: var(--map-popup-text);
+}
 .map-popup a {
-  color: var(--primary);
+  color: var(--map-popup-text);
+  text-decoration: underline;
   font-weight: 600;
 }
 .journey-status {
