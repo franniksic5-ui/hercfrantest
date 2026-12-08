@@ -52,8 +52,17 @@ function Home() {
             <span className="h-px w-8 bg-hero-foreground/60" /> JEDNA ZEMLJA. BEZBROJ DOŽIVLJAJA.{" "}
             <span className="h-px w-8 bg-hero-foreground/60" />
           </p>
-          <h1>
-            FRAN<span>&</span>HERC
+          <h1 aria-label="FRAN&HERC">
+            {"FRAN&HERC".split("").map((c, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className={c === "&" ? "hero-letter amp" : "hero-letter"}
+                style={{ animationDelay: `${0.3 + i * 0.08}s` }}
+              >
+                {c}
+              </span>
+            ))}
           </h1>
           <p className="hero-slogan">Otkrij Hrvatsku. Doživi njezinu ljepotu.</p>
           <p className="hero-copy">
@@ -62,7 +71,7 @@ function Home() {
             nov način.
           </p>
           <div className="flex justify-center gap-3 flex-wrap">
-            <Button asChild variant="travel" size="lg" className="h-12 text-[10px] px-7">
+            <Button asChild variant="travel" size="lg" className="cta-shine h-12 text-[10px] px-7">
               <Link to="/destinacije">
                 <Compass /> ISTRAŽI HRVATSKU <ArrowRight />
               </Link>

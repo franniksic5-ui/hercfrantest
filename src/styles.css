@@ -211,7 +211,7 @@
   position: relative;
   white-space: nowrap;
 }
-.nav-link.active::after {
+.nav-link::after {
   content: "";
   position: absolute;
   bottom: 2px;
@@ -219,6 +219,13 @@
   right: 0;
   height: 2px;
   background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 .hero {
   position: relative;
@@ -272,8 +279,12 @@
   line-height: 1.1;
   margin: 24px 0 18px;
 }
-.hero h1 span {
+.hero h1 .amp {
   color: var(--gold);
+}
+.hero-letter {
+  display: inline-block;
+  animation: fh-letter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 .hero-slogan {
   font-family: var(--font-display);
@@ -893,11 +904,13 @@
 @keyframes fh-reveal {
   from {
     opacity: 0;
-    transform: translateY(32px) scale(0.98);
+    translate: 0 32px;
+    scale: 0.98;
   }
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
+    scale: 1;
   }
 }
 @supports (animation-timeline: view()) {
@@ -940,4 +953,123 @@ main button:active {
   .destination-grid > *:hover img {
     transform: none;
   }
+}
+
+/* Dodatne animacije */
+@keyframes fh-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(8deg);
+    filter: blur(8px);
+  }
+}
+@keyframes fh-page {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes fh-parallax {
+  to {
+    translate: 0 18%;
+  }
+}
+@keyframes fh-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fh-bounce {
+  50% {
+    transform: translateY(5px);
+  }
+}
+@keyframes fh-shine {
+  from {
+    translate: -150% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+@keyframes fh-march {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+@keyframes fh-pulse {
+  from {
+    transform: scale(0.55);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+main {
+  animation: fh-page 0.5s ease-out;
+}
+.scroll-progress {
+  display: none;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 50;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    animation: fh-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  .hero-photo {
+    animation:
+      reveal-photo 18s ease-out both,
+      fh-parallax linear both;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0 900px;
+  }
+}
+.hero-bottom a svg {
+  animation: fh-bounce 1.6s ease-in-out infinite;
+}
+.cta-shine,
+.destination-card {
+  position: relative;
+  overflow: hidden;
+}
+.cta-shine::after,
+.destination-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  z-index: 2;
+  pointer-events: none;
+  translate: -150% 0;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    color-mix(in oklch, var(--hero-foreground) 38%, transparent),
+    transparent
+  );
+}
+.cta-shine::after {
+  animation: fh-shine 3.2s ease-in-out 1.4s infinite;
+}
+.destination-card:hover::before {
+  animation: fh-shine 0.9s ease-out;
+}
+.static-map__route {
+  animation: fh-march 1.4s linear infinite;
+}
+.static-map__ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fh-pulse 1.8s ease-out infinite;
 }
