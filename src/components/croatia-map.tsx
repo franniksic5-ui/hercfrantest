@@ -85,6 +85,24 @@ export default function CroatiaMap({ type = "", selected, onSelect, journey }: P
       });
       return marker;
     });
+    if (!journey) {
+      // Šala na karti: točka izvan Hrvatske.
+      const el = document.createElement("button");
+      el.className = "map-marker";
+      el.type = "button";
+      el.setAttribute("aria-label", "Italija");
+      const wrap = document.createElement("div");
+      wrap.className = "map-popup";
+      const text = document.createElement("h3");
+      text.textContent = "Šta tu gledaš, to nije Hrvatska";
+      wrap.append(text);
+      markers.push(
+        new maplibregl.Marker({ element: el })
+          .setLngLat([12.6, 43.2])
+          .setPopup(new maplibregl.Popup({ offset: 18, maxWidth: "260px" }).setDOMContent(wrap))
+          .addTo(map),
+      );
+    }
     return () => markers.forEach((m) => m.remove());
   }, [type, journey, ready]);
   useEffect(() => {
